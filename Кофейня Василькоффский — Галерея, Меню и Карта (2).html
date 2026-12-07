@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Василькоффский — кофе, вдохновленный Петербургом</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Oswald, Cormorant Garamond и Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidianBg: '#101615',
+            obsidianCard: '#17201E',
+            obsidianElevated: '#1F2B28',
+            emeraldDeep: '#0B3B32',
+            emeraldDark: '#072721',
+            emeraldCard: '#125246',
+            goldAccent: '#E6D28B',
+            goldLight: '#F5E9BE',
+            warmWhite: '#F7F4EC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      background-color: #101615;
+      color: #F7F4EC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Плавная бесконечная горизонтальная галерея-лента (Marquee) */
+    @keyframes smoothMarquee {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .gallery-marquee-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .gallery-marquee-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 12px;
+      animation: smoothMarquee 36s linear infinite;
+      will-change: transform;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-marquee-track {
+        gap: 22px;
+        animation-duration: 48s;
+      }
+    }
+
+    .gallery-marquee-wrapper:hover .gallery-marquee-track,
+    .gallery-marquee-wrapper:active .gallery-marquee-track,
+    .gallery-marquee-wrapper.is-paused .gallery-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Контрастная акцентная полоса под активной категорией */
+    .cat-tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+      transition: color 0.25s ease, transform 0.2s ease;
+    }
+
+    .cat-tab-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 7px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #0B3B32 0%, #E6D28B 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 0;
+    }
+
+    .cat-tab-btn.active {
+      color: #E6D28B;
+    }
+
+    .cat-tab-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Анимация появления элементов */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Скрытие полосы прокрутки */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101615;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0B3B32;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body id="top" class="antialiased selection:bg-goldAccent selection:text-emeraldDark">
+
+  <!-- ===================================================================== -->
+  <!-- 1. МИНИМАЛИСТИЧНАЯ ШАПКА БЕЗ КОРЗИНЫ                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidianBg/95 backdrop-blur-md border-b border-white/5 pt-[env(safe-area-inset-top)]">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      
+      <!-- Логотип «ВАСИЛЬКОФФСКИЙ» с разводным мостом -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
+        <div class="w-10 h-9 sm:w-13 sm:h-11 rounded-2xl bg-emeraldDeep border border-goldAccent/35 flex items-center justify-center p-1.5 shadow-md transition-transform duration-300 group-hover:scale-105 flex-shrink-0">
+          <svg viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <path d="M12 72 L52 24 L62 28 L42 72 Z" stroke="#E6D28B" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M12 72 C24 55, 34 45, 56 32" stroke="#E6D28B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M36 72 C36 58, 42 46, 52 24" stroke="#E6D28B" stroke-width="1.8"/>
+            <path d="M148 72 L108 24 L98 28 L118 72 Z" stroke="#E6D28B" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M148 72 C136 55, 126 45, 104 32" stroke="#E6D28B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M124 72 C124 58, 118 46, 108 24" stroke="#E6D28B" stroke-width="1.8"/>
+            <path d="M10 72 Q80 68 150 72" stroke="#E6D28B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M22 76 Q80 73 138 76" stroke="#E6D28B" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-xl font-bold tracking-[0.1em] sm:tracking-[0.12em] text-warmWhite uppercase leading-none truncate">
+            ВАСИЛЬКОФФСКИЙ
+          </div>
+          <div class="text-[10px] sm:text-xs text-goldAccent/85 font-light tracking-wide mt-1 truncate">
+            кофе, вдохновленный Петербургом
+          </div>
+        </div>
+      </a>
+
+      <!-- Быстрая навигация на десктопе + круглая кнопка бургер-меню -->
+      <div class="flex items-center gap-2 sm:gap-6 flex-shrink-0">
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-warmWhite/80">
+          <a href="#top" class="hover:text-goldAccent transition-colors">Атмосфера</a>
+          <a href="#menu-section" class="hover:text-goldAccent transition-colors">Меню</a>
+          <a href="#map-section" class="hover:text-goldAccent transition-colors">Где мы</a>
+          <a href="#reviews-section" class="hover:text-goldAccent transition-colors">Что говорят о нас люди</a>
+        </nav>
+
+        <button onclick="toggleBurgerMenu(true)" aria-label="Открыть навигационное меню" class="w-11 h-11 rounded-full bg-obsidianElevated hover:bg-emeraldDeep active:scale-95 border border-white/10 hover:border-goldAccent/40 text-warmWhite hover:text-goldAccent flex items-center justify-center transition-all shadow-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO-СЕКЦИЯ И БЕСШОВНАЯ ГАЛЕРЕЯ ИНТЕРЬЕРА                          -->
+  <!-- ===================================================================== -->
+  <section class="pt-6 sm:pt-12 pb-8 sm:pb-16 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 mb-6 sm:mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-emeraldDeep/80 border border-goldAccent/30 text-goldAccent text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider sm:tracking-widest">
+            <span>★ 4.9 Яндекс.Карты</span>
+            <span>•</span>
+            <span>🐾 Можно с собаками</span>
+          </div>
+          <h1 class="font-display text-[32px] sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-warmWhite leading-[1.02] sm:leading-[0.98]">
+            КОФЕ, ВДОХНОВЛЕННЫЙ <span class="text-goldAccent">ПЕТЕРБУРГОМ</span>
+          </h1>
+          <p class="text-sm sm:text-base text-warmWhite/75 max-w-2xl leading-relaxed">
+            Тёплый свет ламп Эдисона, авторские напитки с характером Северной столицы, спешелти зерно и уютная атмосфера у метро Девяткино / Мурино.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+          <a href="#menu-section" class="text-center px-4 sm:px-6 py-3.5 rounded-full bg-goldAccent hover:bg-goldLight active:scale-[0.98] text-emeraldDark font-bold text-xs sm:text-sm transition-all shadow-lg">
+            Смотреть меню
+          </a>
+          <a href="#map-section" class="text-center px-4 sm:px-6 py-3.5 rounded-full bg-obsidianElevated hover:bg-emeraldDeep active:scale-[0.98] text-warmWhite hover:text-goldAccent border border-white/15 hover:border-goldAccent/40 font-semibold text-xs sm:text-sm transition-all">
+            Как добраться
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Бесконечная галерея фотографий интерьера -->
+    <div id="gallery-marquee-wrapper" class="gallery-marquee-wrapper relative w-full py-2">
+      <div id="gallery-marquee-track" class="gallery-marquee-track px-4"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. КАРТА НАПИТКОВ И ДЕСЕРТОВ (ТОЛЬКО ПРОСМОТР, БЕЗ КОРЗИНЫ)           -->
+  <!-- ===================================================================== -->
+  <section id="menu-section" class="py-8 sm:py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      
+      <!-- Заголовок и поиск -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-6 sm:mb-8">
+        <div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-goldAccent font-semibold mb-1.5 sm:mb-2">Карта кофейни</div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-warmWhite leading-tight">
+            МЕНЮ НАПИТКОВ И ДЕСЕРТОВ
+          </h2>
+          <p id="menu-subtitle" class="text-xs sm:text-sm text-warmWhite/70 mt-1.5 sm:mt-2">
+            Авторские питерские вкусы, классика на зерне спешелти и домашние десерты.
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input
+            type="text"
+            id="menu-search"
+            oninput="renderMenuGrid()"
+            placeholder="Поиск по меню..."
+            class="w-full bg-obsidianCard text-warmWhite text-base sm:text-sm rounded-full pl-10 pr-4 py-3 border border-white/10 focus:outline-none focus:border-goldAccent/50 placeholder:text-warmWhite/40"
+          />
+          <svg class="w-4 h-4 text-goldAccent/70 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Крупные вкладки категорий -->
+      <div class="flex items-center gap-5 sm:gap-10 overflow-x-auto no-scrollbar pb-3.5 sm:pb-4 mb-6 sm:mb-8 border-b border-white/10">
+        <button onclick="setMenuCategory('all')" data-cat="all" class="cat-tab-btn active py-1.5 font-display text-lg sm:text-3xl font-bold uppercase tracking-tight text-warmWhite/80 hover:text-warmWhite whitespace-nowrap">
+          Всё меню
+        </button>
+        <button onclick="setMenuCategory('author')" data-cat="author" class="cat-tab-btn py-1.5 font-display text-lg sm:text-3xl font-bold uppercase tracking-tight text-warmWhite/80 hover:text-warmWhite whitespace-nowrap">
+          Авторский кофе
+        </button>
+        <button onclick="setMenuCategory('classic')" data-cat="classic" class="cat-tab-btn py-1.5 font-display text-lg sm:text-3xl font-bold uppercase tracking-tight text-warmWhite/80 hover:text-warmWhite whitespace-nowrap">
+          Классика и рафы
+        </button>
+        <button onclick="setMenuCategory('desserts')" data-cat="desserts" class="cat-tab-btn py-1.5 font-display text-lg sm:text-3xl font-bold uppercase tracking-tight text-warmWhite/80 hover:text-warmWhite whitespace-nowrap">
+          Десерты и какао
+        </button>
+      </div>
+
+      <!-- Сетка карточек напитков -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ИНТЕРАКТИВНАЯ КАРТА И АДРЕС КОФЕЙНИ                                -->
+  <!-- ===================================================================== -->
+  <section id="map-section" class="py-8 sm:py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-goldAccent font-semibold mb-1.5 sm:mb-2">Локация</div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-warmWhite">
+            ГДЕ НАС НАЙТИ
+          </h2>
+        </div>
+
+        <!-- Переключатель Карта / Список -->
+        <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-full bg-obsidianCard border border-white/10 w-full sm:w-auto">
+          <button id="btn-mode-map" onclick="switchMapMode('map')" class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold transition-all bg-warmWhite text-obsidianBg shadow-sm">
+            Карта
+          </button>
+          <button id="btn-mode-list" onclick="switchMapMode('list')" class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all text-warmWhite/80 hover:text-warmWhite">
+            Адрес и детали
+          </button>
+        </div>
+      </div>
+
+      <!-- Режим «Карта» -->
+      <div id="map-view-container" class="relative rounded-[24px] sm:rounded-[28px] overflow-hidden border border-white/10 bg-obsidianCard shadow-2xl">
+        <div class="relative w-full h-[300px] sm:h-[420px] md:h-[460px]">
+          <iframe
+            id="yandex-map-iframe"
+            src="https://yandex.ru/map-widget/v1/?ll=30.424618%2C60.053211&z=16&pt=30.424618,60.053211,pm2dgl"
+            width="100%"
+            height="100%"
+            frameborder="0"
+            allowfullscreen="true"
+            title="Карта кофейни Василькоффский"
+            class="w-full h-full grayscale-[20%] contrast-[1.05]"
+          ></iframe>
+
+          <!-- Кнопки масштаба карты -->
+          <div class="absolute top-3 right-3 sm:top-4 sm:right-4 flex flex-col gap-2 z-10">
+            <button onclick="zoomMap(1)" aria-label="Приблизить карту" class="w-11 h-11 rounded-full bg-obsidianBg/90 hover:bg-emeraldDeep active:scale-95 text-warmWhite hover:text-goldAccent border border-white/15 font-bold text-lg shadow-lg flex items-center justify-center">
+              +
+            </button>
+            <button onclick="zoomMap(-1)" aria-label="Отдалить карту" class="w-11 h-11 rounded-full bg-obsidianBg/90 hover:bg-emeraldDeep active:scale-95 text-warmWhite hover:text-goldAccent border border-white/15 font-bold text-lg shadow-lg flex items-center justify-center">
+              −
+            </button>
+          </div>
+        </div>
+
+        <!-- Плашка с адресом под картой -->
+        <div class="p-4 sm:p-7 bg-obsidianCard border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-display text-lg sm:text-2xl uppercase font-bold text-warmWhite">
+              Василькоффский • Девяткино / Мурино
+            </div>
+            <p class="text-xs sm:text-sm text-warmWhite/75 leading-relaxed">
+              Ежедневно с 08:00 до 22:00 • Уютная посадка, розетки для работы и вода для питомцев
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+            <button onclick="copyCoordinates()" class="w-full sm:w-auto text-center px-4 py-3 rounded-full bg-obsidianElevated hover:bg-emeraldDeep active:scale-[0.98] text-warmWhite hover:text-goldAccent border border-white/15 text-xs font-semibold transition-all">
+              Скопировать координаты
+            </button>
+            <a href="https://yandex.ru/maps/?pt=30.424618,60.053211&z=16&l=map" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-5 py-3 rounded-full bg-goldAccent hover:bg-goldLight active:scale-[0.98] text-emeraldDark font-bold text-xs transition-all">
+              Открыть в Яндекс.Картах
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Режим «Адрес и детали» -->
+      <div id="list-view-container" class="hidden bg-obsidianCard rounded-[24px] sm:rounded-[28px] border border-white/10 p-5 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div class="bg-obsidianElevated rounded-2xl p-5 border border-white/10">
+            <div class="text-xs uppercase tracking-wider text-goldAccent font-semibold mb-2">Часы работы</div>
+            <div class="font-display text-2xl font-bold text-warmWhite">08:00 — 22:00</div>
+            <p class="text-xs text-warmWhite/70 mt-1 leading-relaxed">Работаем без выходных, готовим утренний фильтр с самого открытия.</p>
+          </div>
+          <div class="bg-obsidianElevated rounded-2xl p-5 border border-white/10">
+            <div class="text-xs uppercase tracking-wider text-goldAccent font-semibold mb-2">Атмосфера</div>
+            <div class="font-display text-2xl font-bold text-warmWhite">Dog-Friendly 🐾</div>
+            <p class="text-xs text-warmWhite/70 mt-1 leading-relaxed">Всегда рады гостям с собаками — угостим питомца свежей водой.</p>
+          </div>
+          <div class="bg-obsidianElevated rounded-2xl p-5 border border-white/10">
+            <div class="text-xs uppercase tracking-wider text-goldAccent font-semibold mb-2">Координаты</div>
+            <div class="font-display text-2xl font-bold text-warmWhite">60.0532, 30.4246</div>
+            <button onclick="copyCoordinates()" class="mt-2 py-1 text-xs text-goldAccent underline hover:text-goldLight">
+              Нажмите, чтобы скопировать
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. БЛОК «ЧТО ГОВОРЯТ О НАС ЛЮДИ» С КНОПКОЙ-ЗАГОТОВКОЙ НА ЯНДЕКС.КАРТЫ  -->
+  <!-- ===================================================================== -->
+  <section id="reviews-section" class="py-8 sm:py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="bg-obsidianCard rounded-[24px] sm:rounded-[28px] border border-white/10 p-5 sm:p-10 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-goldAccent font-semibold">
+            <span>★ 4.9 на Яндекс.Картах</span>
+            <span>•</span>
+            <span>70 отзывов</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-warmWhite leading-tight">
+            ЧТО ГОВОРЯТ О НАС ЛЮДИ
+          </h2>
+          <p class="text-xs sm:text-sm text-warmWhite/75 leading-relaxed">
+            Честные впечатления гостей о нашем кофе, атмосфере Петербурга и десертах — читайте актуальные отзывы на Яндекс.Картах.
+          </p>
+        </div>
+
+        <a id="yandex-reviews-btn" href="#" onclick="event.preventDefault(); showToast('Сюда добавим вашу ссылку на Яндекс.Карты');" class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 sm:py-3.5 rounded-full bg-goldAccent hover:bg-goldLight active:scale-[0.98] text-emeraldDark font-bold text-xs sm:text-sm transition-all shadow-lg flex-shrink-0">
+          <span>Смотреть отзывы на Яндекс.Картах</span>
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ПОДВАЛ САЙТА (FOOTER)                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidianCard border-t border-white/10 py-8 pb-[calc(2rem+env(safe-area-inset-bottom))] mt-4 sm:mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warmWhite/65 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-display text-sm font-bold tracking-[0.14em] text-goldAccent uppercase">ВАСИЛЬКОФФСКИЙ</span>
+        <span>•</span>
+        <span>кофе, вдохновленный Петербургом</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <a href="#top" class="py-1 hover:text-goldAccent transition-colors">Галерея</a>
+        <a href="#menu-section" class="py-1 hover:text-goldAccent transition-colors">Меню</a>
+        <a href="#map-section" class="py-1 hover:text-goldAccent transition-colors">Карта</a>
+        <a href="#reviews-section" class="py-1 hover:text-goldAccent transition-colors">Что говорят о нас люди</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ПЛАВАЮЩАЯ КНОПКА «НАВЕРХ» В ПРАВОМ НИЖНЕМ УГЛУ                        -->
+  <!-- ===================================================================== -->
+  <button id="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Наверх" class="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 sm:right-5 z-30 w-12 h-12 rounded-full bg-obsidianElevated/95 hover:bg-emeraldDeep active:scale-95 text-warmWhite hover:text-goldAccent border border-white/15 hover:border-goldAccent/40 flex items-center justify-center shadow-2xl transition-all opacity-0 pointer-events-none translate-y-3">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- ВЫДВИЖНОЕ БУРГЕР-МЕНЮ (НАВИГАЦИЯ)                                     -->
+  <!-- ===================================================================== -->
+  <div id="burger-backdrop" onclick="toggleBurgerMenu(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+  <aside id="burger-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-[88vw] max-w-sm bg-obsidianBg text-warmWhite border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-5 sm:p-8 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl overflow-y-auto">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <span class="font-display text-lg font-bold tracking-[0.14em] text-goldAccent uppercase">НАВИГАЦИЯ</span>
+        <button onclick="toggleBurgerMenu(false)" aria-label="Закрыть меню" class="w-11 h-11 rounded-full bg-obsidianElevated text-warmWhite hover:text-goldAccent flex items-center justify-center border border-white/10">
+          ✕
+        </button>
+      </div>
+
+      <nav class="mt-6 flex flex-col space-y-4">
+        <a href="#top" onclick="toggleBurgerMenu(false)" class="py-1 font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-warmWhite hover:text-goldAccent transition-colors">
+          Галерея интерьера
+        </a>
+        <a href="#menu-section" onclick="setMenuCategory('author'); toggleBurgerMenu(false)" class="py-1 font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-warmWhite hover:text-goldAccent transition-colors">
+          Авторский кофе
+        </a>
+        <a href="#menu-section" onclick="setMenuCategory('classic'); toggleBurgerMenu(false)" class="py-1 font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-warmWhite hover:text-goldAccent transition-colors">
+          Классика и рафы
+        </a>
+        <a href="#menu-section" onclick="setMenuCategory('desserts'); toggleBurgerMenu(false)" class="py-1 font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-warmWhite hover:text-goldAccent transition-colors">
+          Десерты
+        </a>
+        <a href="#map-section" onclick="toggleBurgerMenu(false)" class="py-1 font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-warmWhite hover:text-goldAccent transition-colors">
+          Где нас найти
+        </a>
+        <a href="#reviews-section" onclick="toggleBurgerMenu(false)" class="py-1 font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-warmWhite hover:text-goldAccent transition-colors">
+          Что говорят о нас люди
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-5 mt-6 border-t border-white/10 space-y-3">
+      <div class="text-xs text-warmWhite/65 leading-relaxed">
+        Санкт-Петербург, м. Девяткино / Мурино • 🐾 Можно с собаками
+      </div>
+      <a href="#map-section" onclick="toggleBurgerMenu(false)" class="block text-center w-full py-3.5 rounded-full bg-emeraldDeep hover:bg-emeraldCard text-goldAccent border border-goldAccent/35 font-semibold text-sm transition-all">
+        Как добраться
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО ДЕТАЛЬНОГО ОПИСАНИЯ НАПИТКА                           -->
+  <!-- ===================================================================== -->
+  <div id="drink-detail-modal" onclick="closeDrinkModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="bg-obsidianCard text-warmWhite rounded-t-[28px] sm:rounded-[28px] max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-goldAccent/30 animate-fade-up pb-[env(safe-area-inset-bottom)]">
+      <div class="relative aspect-[16/10] bg-emeraldDeep">
+        <img id="dm-image" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidianCard via-transparent to-black/25"></div>
+        <button onclick="closeDrinkModal()" aria-label="Закрыть окно" class="absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-obsidianBg/85 text-goldAccent hover:bg-emeraldDeep flex items-center justify-center text-sm font-bold border border-white/15">
+          ✕
+        </button>
+        <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between gap-2">
+          <div>
+            <span id="dm-category" class="text-[10px] uppercase tracking-widest text-goldAccent font-semibold">Авторский кофе</span>
+            <h3 id="dm-name" class="font-display text-2xl sm:text-3xl uppercase font-bold text-warmWhite leading-tight">Эрмитаж</h3>
+          </div>
+          <span id="dm-badge" class="px-3 py-1 rounded-full bg-goldAccent text-emeraldDark text-[11px] font-bold">Хит</span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <p id="dm-desc" class="text-xs sm:text-sm text-warmWhite/85 leading-relaxed"></p>
+
+        <div class="bg-obsidianElevated rounded-2xl p-3.5 border border-white/10">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-goldAccent mb-1">Состав и подача</div>
+          <p id="dm-ingredients" class="text-xs text-warmWhite/80 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-semibold text-warmWhite/75 mb-1.5">Объёмы и цены в кофейне</div>
+          <div id="dm-sizes" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <button onclick="closeDrinkModal()" class="w-full py-3.5 px-4 rounded-full bg-emeraldDeep hover:bg-emeraldCard text-goldAccent border border-goldAccent/35 font-bold text-sm transition-all">
+          Закрыть описание
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ЛАЙТБОКС ПРОСМОТРА ФОТОГРАФИЙ ИНТЕРЬЕРА ИЗ ГАЛЕРЕИ                    -->
+  <!-- ===================================================================== -->
+  <div id="gallery-lightbox" onclick="closeGalleryLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-xl w-full max-h-[92vh] overflow-y-auto bg-obsidianCard rounded-t-[28px] sm:rounded-[28px] border border-goldAccent/30 shadow-2xl animate-fade-up pb-[env(safe-area-inset-bottom)]">
+      <button onclick="closeGalleryLightbox()" aria-label="Закрыть фото" class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-obsidianBg/85 text-goldAccent hover:bg-emeraldDeep flex items-center justify-center text-sm font-bold border border-white/15">
+        ✕
+      </button>
+      <div class="aspect-[4/5] max-h-[62vh] sm:max-h-[72vh] w-full bg-emeraldDark overflow-hidden">
+        <img id="lb-image" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-goldAccent font-semibold">Интерьер • Василькоффский</div>
+          <h3 id="lb-title" class="font-display text-xl sm:text-2xl uppercase font-bold text-warmWhite mt-0.5">Стойка с лампами Эдисона</h3>
+          <p id="lb-caption" class="text-xs text-warmWhite/75 mt-1"></p>
+        </div>
+        <button onclick="closeGalleryLightbox(); document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });" class="w-full sm:w-auto px-5 py-3 rounded-full bg-emeraldDeep hover:bg-emeraldCard text-goldAccent text-xs font-semibold border border-goldAccent/30 flex-shrink-0">
+          К меню
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST-УВЕДОМЛЕНИЕ -->
+  <div id="toast-notification" class="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 w-[90vw] max-w-sm pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="bg-emeraldDeep text-goldAccent px-4 py-3 rounded-full text-xs sm:text-sm font-semibold border border-goldAccent/45 shadow-2xl flex items-center justify-center gap-2 text-center">
+      <span>☕</span>
+      <span id="toast-message">Скопировано</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ДАННЫЕ ГАЛЕРЕИ, МЕНЮ, КАРТА И ИНТЕРАКТИВ                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. ДАННЫЕ ГАЛЕРЕИ ИНТЕРЬЕРА
+    // =========================================================================
+    const GALLERY_PHOTOS = [
+      {
+        title: 'Стойка с лампами Эдисона',
+        caption: 'Тёплый янтарный свет, живой кофе и уютная посадка у окна.',
+        tag: 'Атмосфера',
+        image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Авторский латте-арт',
+        caption: 'Готовим на свежей обжарке спешелти арабики.',
+        tag: 'Спешелти',
+        image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Уголок для работы и книг',
+        caption: 'Тихие столики, розетки и аромат свежемолотого зерна.',
+        tag: 'Уют',
+        image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Свежая выпечка к кофе',
+        caption: 'Хрустящее шоколадное печенье и круассаны каждое утро.',
+        tag: 'Десерты',
+        image: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Вечерний Петербург',
+        caption: 'Согревающие рафы и какао после прогулки по городу.',
+        tag: 'Вечер',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    // =========================================================================
+    // 2. ДАННЫЕ МЕНЮ КОФЕЙНИ «ВАСИЛЬКОФФСКИЙ»
+    // =========================================================================
+    const MENU_ITEMS = [
+      {
+        id: 'hermitage',
+        name: 'Эрмитаж',
+        category: 'author',
+        categoryLabel: 'Авторский кофе',
+        badge: 'Хит',
+        description: 'Бархатный авторский раф с нотами пряной груши, ванили и тёплого шоколада.',
+        ingredients: 'Двойной эспрессо, фермерские сливки 11%, сироп пряной груши, натуральная ваниль, тёртый бельгийский шоколад.',
+        image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '250 мл', price: 290 },
+          { label: '350 мл', price: 340 }
+        ]
+      },
+      {
+        id: 'syrost',
+        name: 'Питерская сырость',
+        category: 'author',
+        categoryLabel: 'Авторский кофе',
+        badge: 'Фирменный',
+        description: 'Согревающий солёно-карамельный латте с лёгким оттенком обжаренного фундука.',
+        ingredients: 'Эспрессо на бразильской арабике, молоко, домашняя солёная карамель, пралине из фундука и щепотка морской соли.',
+        image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '250 мл', price: 280 },
+          { label: '350 мл', price: 330 }
+        ]
+      },
+      {
+        id: 'white-nights',
+        name: 'Белые ночи',
+        category: 'author',
+        categoryLabel: 'Авторский кофе',
+        badge: 'Нежный',
+        description: 'Воздушный сливочный напиток с белым шоколадом и лёгкой цитрусовой цедрой.',
+        ingredients: 'Эспрессо, молоко, ганаш из белого шоколада, цедра сицилийского апельсина.',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '250 мл', price: 290 },
+          { label: '350 мл', price: 340 }
+        ]
+      },
+      {
+        id: 'cappuccino',
+        name: 'Капучино',
+        category: 'classic',
+        categoryLabel: 'Классика и рафы',
+        badge: '',
+        description: 'Идеальный баланс насыщенного эспрессо и глянцевой молочной пены.',
+        ingredients: 'Эспрессо (100% арабика), взбитое молоко 3.2% или растительное на выбор.',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '200 мл', price: 210 },
+          { label: '300 мл', price: 250 },
+          { label: '400 мл', price: 290 }
+        ]
+      },
+      {
+        id: 'latte',
+        name: 'Латте',
+        category: 'classic',
+        categoryLabel: 'Классика и рафы',
+        badge: '',
+        description: 'Мягкий, сливочный кофейный напиток с деликатным вкусом зерна.',
+        ingredients: 'Шот эспрессо, большое количество шёлкового прогретого молока.',
+        image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '300 мл', price: 250 },
+          { label: '400 мл', price: 290 }
+        ]
+      },
+      {
+        id: 'flat-white',
+        name: 'Флэт Уайт',
+        category: 'classic',
+        categoryLabel: 'Классика и рафы',
+        badge: 'Крепкий',
+        description: 'Двойная порция эспрессо с тонким слоем бархатистой микропены.',
+        ingredients: 'Двойной ристретто/эспрессо, 140 мл прогретого молока.',
+        image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '200 мл', price: 240 }
+        ]
+      },
+      {
+        id: 'citrus-raf',
+        name: 'Цитрусовый раф',
+        category: 'classic',
+        categoryLabel: 'Классика и рафы',
+        badge: '',
+        description: 'Классический сливочный раф с ярким ароматом апельсинового сахара.',
+        ingredients: 'Эспрессо, сливки 11%, натуральный апельсиновый сахар, ваниль.',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '250 мл', price: 280 },
+          { label: '350 мл', price: 330 }
+        ]
+      },
+      {
+        id: 'cocoa-marshmallow',
+        name: 'Какао с маршмеллоу',
+        category: 'desserts',
+        categoryLabel: 'Десерты и какао',
+        badge: 'Уютно',
+        description: 'Густой горячий напиток на бельгийском какао-порошке с облаком маршмеллоу.',
+        ingredients: 'Алкализованный какао-порошок, тёплое молоко, воздушные маршмеллоу.',
+        image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=900&q=80',
+        hasMilk: true,
+        sizes: [
+          { label: '250 мл', price: 230 },
+          { label: '350 мл', price: 270 }
+        ]
+      },
+      {
+        id: 'choco-cookie',
+        name: 'Шоколадное кукис',
+        category: 'desserts',
+        categoryLabel: 'Десерты и какао',
+        badge: 'Свежее',
+        description: 'Мягкое внутри и хрустящее снаружи печенье с кусочками тёмного шоколада.',
+        ingredients: 'Сливочное масло, какао, капли тёмного шоколада 70%, тростниковый сахар.',
+        image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80',
+        hasMilk: false,
+        sizes: [
+          { label: '1 шт (95 г)', price: 160 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. СОСТОЯНИЕ ИНТЕРФЕЙСА
+    // =========================================================================
+    let activeCategory = 'all';
+    let selectedSizes = {};
+    let currentMapZoom = 16;
+
+    MENU_ITEMS.forEach(item => {
+      selectedSizes[item.id] = 0;
+    });
+
+    // =========================================================================
+    // 4. РЕНДЕР БЕСКОНЕЧНОЙ ГОРИЗОНТАЛЬНОЙ ГАЛЕРЕИ-ЛЕНТЫ
+    // =========================================================================
+    function renderGalleryMarquee() {
+      const track = document.getElementById('gallery-marquee-track');
+      if (!track) return;
+      const doubled = [...GALLERY_PHOTOS, ...GALLERY_PHOTOS];
+
+      track.innerHTML = doubled.map((photo, index) => {
+        const originalIdx = index % GALLERY_PHOTOS.length;
+        return `
+          <div onclick="openGalleryLightbox(${originalIdx})" class="relative w-[220px] sm:w-[275px] md:w-[310px] aspect-[3/4] rounded-[24px] overflow-hidden bg-emeraldDeep border border-white/10 shadow-xl flex-shrink-0 cursor-pointer group">
+            <img src="${photo.image}" alt="${photo.title}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidianBg/90 via-obsidianBg/15 to-transparent"></div>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidianBg/75 backdrop-blur-md border border-goldAccent/30 text-goldAccent text-[10px] sm:text-[11px] font-semibold">
+              ${photo.tag}
+            </span>
+            <div class="absolute bottom-4 left-4 right-4">
+              <div class="font-display text-lg sm:text-xl uppercase font-bold text-warmWhite leading-tight">
+                ${photo.title}
+              </div>
+              <div class="text-[11px] text-warmWhite/75 line-clamp-1 mt-1">
+                ${photo.caption}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openGalleryLightbox(idx) {
+      const photo = GALLERY_PHOTOS[idx];
+      if (!photo) return;
+      const img = document.getElementById('lb-image');
+      img.style.display = 'block';
+      img.src = photo.image;
+      img.alt = photo.title;
+      document.getElementById('lb-title').textContent = photo.title;
+      document.getElementById('lb-caption').textContent = photo.caption;
+      document.getElementById('gallery-lightbox').classList.remove('hidden');
+    }
+
+    function closeGalleryLightbox() {
+      document.getElementById('gallery-lightbox').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. КАТЕГОРИИ И СЕТКА МЕНЮ
+    // =========================================================================
+    function setMenuCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-tab-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      const subtitles = {
+        all: 'Авторские питерские вкусы, классика на зерне спешелти и домашние десерты.',
+        author: 'Фирменная коллекция напитков, вдохновлённая улицами и настроением Петербурга.',
+        classic: 'Классический эспрессо, капучино, латте, рафы и флэт уайт.',
+        desserts: 'Горячее какао с маршмеллоу и свежее шоколадное печенье к вашему кофе.'
+      };
+      document.getElementById('menu-subtitle').textContent = subtitles[cat] || subtitles.all;
+
+      renderMenuGrid();
+    }
+
+    function selectItemSize(itemId, sizeIdx) {
+      selectedSizes[itemId] = sizeIdx;
+      renderMenuGrid();
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+      const query = (document.getElementById('menu-search').value || '').toLowerCase().trim();
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-14 bg-obsidianCard rounded-[24px] border border-white/10 text-warmWhite/70 text-sm">
+            По вашему запросу ничего не найдено. Попробуйте выбрать другую категорию.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const activeIdx = selectedSizes[item.id] || 0;
+        const currentSize = item.sizes[activeIdx] || item.sizes[0];
+
+        return `
+          <div class="bg-obsidianCard rounded-[24px] overflow-hidden border border-white/10 hover:border-goldAccent/35 shadow-lg flex flex-col justify-between transition-all group">
+            <div>
+              <div onclick="openDrinkModal('${item.id}')" class="relative aspect-[16/10] bg-emeraldDeep overflow-hidden cursor-pointer">
+                <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidianCard via-transparent to-black/20"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidianBg/80 backdrop-blur-md border border-white/10 text-warmWhite/90 text-[10px] uppercase tracking-wider font-semibold">
+                  ${item.categoryLabel}
+                </span>
+                ${item.badge ? `
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-goldAccent text-emeraldDark text-[10px] font-bold shadow-sm">
+                    ${item.badge}
+                  </span>
+                ` : ''}
+              </div>
+
+              <div class="p-5 pb-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 onclick="openDrinkModal('${item.id}')" class="font-display text-2xl sm:text-[26px] uppercase font-bold text-warmWhite cursor-pointer hover:text-goldAccent transition-colors leading-tight">
+                    ${item.name}
+                  </h3>
+                  <span class="text-lg sm:text-xl font-bold text-goldAccent whitespace-nowrap">
+                    ${currentSize.price} ₽
+                  </span>
+                </div>
+                <p class="text-xs text-warmWhite/70 mt-2 leading-relaxed">
+                  ${item.description}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-white/5 space-y-3">
+              <div class="flex flex-wrap gap-2">
+                ${item.sizes.map((s, idx) => `
+                  <button onclick="selectItemSize('${item.id}', ${idx})" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    idx === activeIdx
+                      ? 'bg-emeraldDeep text-goldAccent border-goldAccent/50 shadow-sm'
+                      : 'bg-obsidianElevated text-warmWhite/75 border-white/10 hover:border-white/25'
+                  }">
+                    ${s.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${item.hasMilk ? `
+                <div class="text-[11px] text-warmWhite/55 leading-relaxed">
+                  Доступно на классическом, овсяном, кокосовом и безлактозном молоке
+                </div>
+              ` : ''}
+
+              <button onclick="openDrinkModal('${item.id}')" class="w-full py-3 px-4 rounded-full bg-obsidianElevated hover:bg-emeraldDeep active:scale-[0.98] text-warmWhite hover:text-goldAccent border border-white/10 hover:border-goldAccent/35 text-xs font-semibold transition-all">
+                Состав и подача
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Модальное окно детального просмотра напитка
+    let activeModalDrinkId = null;
+    let activeModalSizeIdx = 0;
+
+    function openDrinkModal(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      activeModalDrinkId = itemId;
+      activeModalSizeIdx = selectedSizes[itemId] || 0;
+
+      const img = document.getElementById('dm-image');
+      img.style.display = 'block';
+      img.src = item.image;
+      img.alt = item.name;
+
+      document.getElementById('dm-category').textContent = item.categoryLabel;
+      document.getElementById('dm-name').textContent = item.name;
+      document.getElementById('dm-desc').textContent = item.description;
+      document.getElementById('dm-ingredients').textContent = item.ingredients || item.description;
+
+      const badgeEl = document.getElementById('dm-badge');
+      if (item.badge) {
+        badgeEl.textContent = item.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      renderDrinkModalSizes();
+      document.getElementById('drink-detail-modal').classList.remove('hidden');
+    }
+
+    function renderDrinkModalSizes() {
+      const item = MENU_ITEMS.find(i => i.id === activeModalDrinkId);
+      if (!item) return;
+
+      document.getElementById('dm-sizes').innerHTML = item.sizes.map((s, idx) => `
+        <button type="button" onclick="selectDrinkModalSize(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+          idx === activeModalSizeIdx
+            ? 'bg-emeraldDeep text-goldAccent border-goldAccent/60 shadow-sm'
+            : 'bg-obsidianElevated text-warmWhite/80 border-white/10 hover:border-white/30'
+        }">
+          ${s.label} — ${s.price} ₽
+        </button>
+      `).join('');
+    }
+
+    function selectDrinkModalSize(idx) {
+      activeModalSizeIdx = idx;
+      renderDrinkModalSizes();
+    }
+
+    function closeDrinkModal() {
+      document.getElementById('drink-detail-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. ПЕРЕКЛЮЧАТЕЛЬ «КАРТА / СПИСОК» И ЗУМ КАРТЫ
+    // =========================================================================
+    function switchMapMode(mode) {
+      const mapContainer = document.getElementById('map-view-container');
+      const listContainer = document.getElementById('list-view-container');
+      const btnMap = document.getElementById('btn-mode-map');
+      const btnList = document.getElementById('btn-mode-list');
+
+      if (mode === 'map') {
+        mapContainer.classList.remove('hidden');
+        listContainer.classList.add('hidden');
+        btnMap.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold transition-all bg-warmWhite text-obsidianBg shadow-sm';
+        btnList.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all text-warmWhite/80 hover:text-warmWhite';
+      } else {
+        mapContainer.classList.add('hidden');
+        listContainer.classList.remove('hidden');
+        btnList.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold transition-all bg-warmWhite text-obsidianBg shadow-sm';
+        btnMap.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all text-warmWhite/80 hover:text-warmWhite';
+      }
+    }
+
+    function zoomMap(delta) {
+      currentMapZoom = Math.min(18, Math.max(12, currentMapZoom + delta));
+      const iframe = document.getElementById('yandex-map-iframe');
+      iframe.src = `https://yandex.ru/map-widget/v1/?ll=30.424618%2C60.053211&z=${currentMapZoom}&pt=30.424618,60.053211,pm2dgl`;
+      showToast(`Масштаб карты: ${currentMapZoom}`);
+    }
+
+    function copyCoordinates() {
+      const coords = '60.053211, 30.424618';
+      const tempInput = document.createElement('input');
+      tempInput.value = coords;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Координаты скопированы: 60.053211, 30.424618');
+    }
+
+    // =========================================================================
+    // 7. БУРГЕР-МЕНЮ И КНОПКА «НАВЕРХ»
+    // =========================================================================
+    function toggleBurgerMenu(open) {
+      const drawer = document.getElementById('burger-drawer');
+      const backdrop = document.getElementById('burger-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Пауза автопрокрутки галереи при касании пальцем на телефоне
+    const galleryWrapper = document.getElementById('gallery-marquee-wrapper');
+    if (galleryWrapper) {
+      let resumeGalleryTimer = null;
+      galleryWrapper.addEventListener('touchstart', () => {
+        clearTimeout(resumeGalleryTimer);
+        galleryWrapper.classList.add('is-paused');
+      }, { passive: true });
+      galleryWrapper.addEventListener('touchend', () => {
+        resumeGalleryTimer = setTimeout(() => {
+          galleryWrapper.classList.remove('is-paused');
+        }, 2500);
+      }, { passive: true });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2500);
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scroll-top-btn');
+      if (window.scrollY > 360) {
+        btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }
+    });
+
+    window.onload = function () {
+      renderGalleryMarquee();
+      renderMenuGrid();
+    };
+  </script>
+</body>
+</html>
